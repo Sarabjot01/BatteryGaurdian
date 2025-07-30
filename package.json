@@ -1,0 +1,52 @@
+{
+  "name": "battery-guardian",
+  "version": "1.0.0",
+  "description": "Battery Guardian - Intelligent Battery Monitoring System",
+  "scripts": {
+    "install:client": "cd client && npm install",
+    "install:server": "cd server && npm install",
+    "install:all": "npm run install:client && npm run install:server",
+    "start:client": "cd client && npm start",
+    "start:server": "cd server && npm start",
+    "start:dev": "concurrently \"npm run start:server\" \"npm run start:client\"",
+    "build:client": "cd client && npm run build",
+    "test": "cd client && npm test && cd ../server && npm test",
+    "test:e2e": "cd tests/e2e && npm test",
+    "docker:build": "docker-compose -f docker/docker-compose.yml build",
+    "docker:up": "docker-compose -f docker/docker-compose.yml up",
+    "docker:down": "docker-compose -f docker/docker-compose.yml down",
+    "ml:setup": "cd ml && python -m venv venv",
+    "ml:install": "cd ml && .\\venv\\Scripts\\activate && pip install -r requirements.txt",
+    "ml:train": "cd ml/train && python train_model.py",
+    "ml:convert": "cd ml/train && tensorflowjs_converter --input_format=tf_saved_model battery_model ../models/battery_model"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "concurrently": "^9.2.0",
+    "cypress": "^14.5.3",
+    "jest": "^30.0.5",
+    "nodemon": "^3.1.10",
+    "supertest": "^7.1.4",
+    "vite": "^7.0.6"
+  },
+  "dependencies": {
+    "@tensorflow/tfjs": "^4.22.0",
+    "axios": "^1.11.0",
+    "chart.js": "^4.5.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.1",
+    "helmet": "^8.1.0",
+    "ioredis": "^5.6.1",
+    "jsonwebtoken": "^9.0.2",
+    "react": "^19.1.1",
+    "react-chartjs-2": "^5.3.0",
+    "react-dom": "^19.1.1",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1",
+    "tailwindcss": "^4.1.11",
+    "workbox-window": "^7.3.0"
+  }
+}

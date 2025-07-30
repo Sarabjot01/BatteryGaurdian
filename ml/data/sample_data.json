@@ -1,0 +1,38 @@
+{
+  "battery_data": [
+    {
+      "timestamp": "2025-01-01T10:00:00Z",
+      "voltage": 3.8,
+      "current": 0.8,
+      "temperature": 23,
+      "charge_cycles": 45,
+      "time_since_charge": 2.5,
+      "health_percentage": 95
+    },
+    {
+      "timestamp": "2025-01-01T11:00:00Z",
+      "voltage": 3.7,
+      "current": 1.2,
+      "temperature": 25,
+      "charge_cycles": 45,
+      "time_since_charge": 3.5,
+      "health_percentage": 94
+    },
+    {
+      "timestamp": "2025-01-01T12:00:00Z",
+      "voltage": 3.6,
+      "current": 1.5,
+      "temperature": 28,
+      "charge_cycles": 45,
+      "time_since_charge": 4.5,
+      "health_percentage": 93
+    }
+  ],
+  "features": [
+    [3.8, 0.8, 23, 45, 2.5],
+    [3.7, 1.2, 25, 45, 3.5],
+    [3.6, 1.5, 28, 45, 4.5]
+  ],
+  "targets": [95, 94, 93],
+  "feature_names": ["voltage", "current", "temperature", "charge_cycles", "time_since_charge"]
+}

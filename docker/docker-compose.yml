@@ -1,0 +1,51 @@
+version: '3.8'
+services:
+  client:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.client
+    ports:
+      - "3000:3000"
+    volumes:
+      - ../client:/app
+      - /app/node_modules
+    environment:
+      - REACT_APP_API_URL=http://localhost:5000
+    networks:
+      - battery-network
+
+  server:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.server
+    ports:
+      - "5000:5000"
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - JWT_SECRET=your_jwt_secret_change_in_production
+      - NODE_ENV=development
+    depends_on:
+      - redis
+    volumes:
+      - ../server:/app
+      - /app/node_modules
+    networks:
+      - battery-network
+
+  redis:
+    image: redis:6.2-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+    networks:
+      - battery-network
+
+networks:
+  battery-network:
+    driver: bridge
+
+volumes:
+  redis-data:
