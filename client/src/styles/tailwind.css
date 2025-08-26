@@ -1,4 +1,5 @@
 /* BatteryGuardian Custom Styles */
+@import './ai-controls.css';
 
 * {
   box-sizing: border-box;

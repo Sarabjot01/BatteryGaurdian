@@ -1,15 +1,50 @@
 {
   "name": "Battery Guardian",
   "short_name": "BatteryGuardian",
+  "description": "AI-powered battery monitoring and optimization",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#000000",
+  "theme_color": "#667eea",
+  "background_color": "#667eea",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en",
+  "categories": ["utilities", "productivity"],
   "icons": [
     {
       "src": "/favicon.ico",
       "sizes": "64x64",
       "type": "image/x-icon"
+    },
+    {
+      "src": "/favicon.ico",
+      "sizes": "192x192",
+      "type": "image/x-icon",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/favicon.ico",
+      "sizes": "512x512",
+      "type": "image/x-icon",
+      "purpose": "maskable any"
     }
-  ]
+  ],
+  "shortcuts": [
+    {
+      "name": "Battery Status",
+      "short_name": "Status",
+      "description": "Quick battery status check",
+      "url": "/?shortcut=status",
+      "icons": [{"src": "/favicon.ico", "sizes": "96x96"}]
+    },
+    {
+      "name": "Optimize Battery",
+      "short_name": "Optimize", 
+      "description": "Quick battery optimization",
+      "url": "/?shortcut=optimize",
+      "icons": [{"src": "/favicon.ico", "sizes": "96x96"}]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
 }
